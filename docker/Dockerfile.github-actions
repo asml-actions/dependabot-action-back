@@ -1,1 +1,1 @@
-FROM ghcr.io/dependabot/dependabot-updater-github-actions:v2.0.20260318122827@sha256:81ca73511cbbfaa049b037934f1c1f10347012de9bbc92b62d8d48703dbfec2a
+FROM reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-github-actions:v2.0.20260318122827@sha256:81ca73511cbbfaa049b037934f1c1f10347012de9bbc92b62d8d48703dbfec2a

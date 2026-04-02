@@ -285,7 +285,7 @@ function getDockerPackagesCredential(
   actor: string,
   githubToken: string
 ): Credential | null {
-  const registry = 'ghcr.io'
+  const registry = 'reg-ghcrio.artifactory-de.asml.com'
   const existingIndex = jobDetails['credentials-metadata'].findIndex(
     c =>
       c.type === 'docker_registry' &&

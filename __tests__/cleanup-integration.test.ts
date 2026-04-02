@@ -20,11 +20,11 @@ integration('run', () => {
 integration('cleanupOldImageVersions', () => {
   const docker = new Docker()
   const imageOptions = {
-    filters: `{"reference":["ghcr.io/dependabot/proxy"]}`
+    filters: `{"reference":["reg-ghcrio.artifactory-de.asml.com/dependabot/proxy"]}`
   }
 
   const currentImage = PROXY_IMAGE_NAME
-  const oldImage = `ghcr.io/dependabot/proxy:v2.0.20250520183158@sha256:e98873d74eeb64dc5075d8044cfa4242981ae7ad05e06b17708a3f13719a74f6`
+  const oldImage = `reg-ghcrio.artifactory-de.asml.com/dependabot/proxy:v2.0.20250520183158@sha256:e98873d74eeb64dc5075d8044cfa4242981ae7ad05e06b17708a3f13719a74f6`
 
   async function clearTestImages(): Promise<void> {
     const testImages = await docker.listImages(imageOptions)

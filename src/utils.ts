@@ -48,7 +48,7 @@ export const extractUpdaterSha = (updaterImage: string): string | null => {
  */
 export const validImageRepository = (imageName: string): boolean => {
   return (
-    imageName.startsWith('ghcr.io/') ||
+    imageName.startsWith('reg-ghcrio.artifactory-de.asml.com/') ||
     imageName.startsWith('docker.pkg.github.com/') ||
     AZURE_REGISTRY_RE.test(imageName)
   )

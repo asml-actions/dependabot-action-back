@@ -26,7 +26,7 @@ describe('base64DecodeDependencyFile', () => {
 describe('extractUpdaterSha', () => {
   test('extracts SHA from full image string with registry', () => {
     const image =
-      'ghcr.io/dependabot/dependabot-updater-gomod:04aab0a156d33033b6082c7deb5feb6a212e4174'
+      'reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-gomod:04aab0a156d33033b6082c7deb5feb6a212e4174'
     const sha = extractUpdaterSha(image)
     expect(sha).toEqual('04aab0a156d33033b6082c7deb5feb6a212e4174')
   })
@@ -57,8 +57,8 @@ describe('extractUpdaterSha', () => {
 })
 
 describe('validImageRepository', () => {
-  test('image from ghcr.io', () => {
-    const image = 'ghcr.io/dependabot/dependabot-updater-npm'
+  test('image from reg-ghcrio.artifactory-de.asml.com', () => {
+    const image = 'reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-npm'
     const result = validImageRepository(image)
     expect(result).toBeTruthy()
   })
@@ -71,7 +71,7 @@ describe('validImageRepository', () => {
 
   test('image from azure-api.net', () => {
     const image =
-      'my-api.azure-api.net/ghcr.io/dependabot/dependabot-updater-npm'
+      'my-api.azure-api.net/reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-npm'
     const result = validImageRepository(image)
     expect(result).toBeTruthy()
   })

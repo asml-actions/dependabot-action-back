@@ -9,7 +9,7 @@ describe('ImageService', () => {
   describe('when asked to fetch non-GitHub hosted images', () => {
     test('it raises an error', async () => {
       await expect(ImageService.pull('hello-world')).rejects.toThrow(
-        'Only images distributed via docker.pkg.github.com, ghcr.io or azure-api.net can be fetched'
+        'Only images distributed via docker.pkg.github.com, reg-ghcrio.artifactory-de.asml.com or azure-api.net can be fetched'
       )
     })
   })
@@ -33,7 +33,7 @@ describe('ImageService.fetchImageWithRetry', () => {
 
     getImageMock = jest.fn().mockImplementation(() => ({
       inspect: jest.fn().mockResolvedValue({
-        RepoDigests: ['ghcr.io/dependabot/dependabot-updater-npm:latest']
+        RepoDigests: ['reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-npm:latest']
       }),
       remove: jest.fn(),
       history: jest.fn(),
@@ -78,7 +78,7 @@ describe('ImageService.fetchImageWithRetry', () => {
 
     await expect(
       ImageService.fetchImageWithRetry(
-        'ghcr.io/dependabot/dependabot-updater-npm',
+        'reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-npm',
         {},
         docker,
         sendMetricsMock,
@@ -97,7 +97,7 @@ describe('ImageService.fetchImageWithRetry', () => {
 
     await expect(
       ImageService.fetchImageWithRetry(
-        'ghcr.io/dependabot/dependabot-updater-npm',
+        'reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-npm',
         {},
         docker,
         sendMetricsMock,
@@ -113,7 +113,7 @@ describe('ImageService.fetchImageWithRetry', () => {
 
     await expect(
       ImageService.fetchImageWithRetry(
-        'ghcr.io/dependabot/dependabot-updater-npm',
+        'reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-npm',
         {},
         docker,
         sendMetricsMock,
@@ -133,7 +133,7 @@ describe('ImageService.fetchImageWithRetry', () => {
 
     await expect(
       ImageService.fetchImageWithRetry(
-        'ghcr.io/dependabot/dependabot-updater-npm',
+        'reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-npm',
         {},
         docker,
         undefined, // explicitly pass undefined for sendMetrics

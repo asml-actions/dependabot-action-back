@@ -26,7 +26,7 @@ export type MetricReporter = (
 
 export function getOrgFromImage(imageName: string): string {
   const parts = imageName.split('/')
-  if (parts.length >= 3 && parts[0] === 'ghcr.io') {
+  if (parts.length >= 3 && parts[0] === 'reg-ghcrio.artifactory-de.asml.com') {
     return parts[1] // The domain is always the second part
   }
   return 'unknown' // Fallback case if structure is unexpected
@@ -46,7 +46,7 @@ export const ImageService = {
     */
     if (!validImageRepository(imageName)) {
       throw new Error(
-        'Only images distributed via docker.pkg.github.com, ghcr.io or azure-api.net can be fetched'
+        'Only images distributed via docker.pkg.github.com, reg-ghcrio.artifactory-de.asml.com or azure-api.net can be fetched'
       )
     }
 

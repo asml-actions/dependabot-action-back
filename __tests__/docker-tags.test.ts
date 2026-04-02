@@ -33,11 +33,11 @@ describe('Docker tags', () => {
   test('repositoryName returns the image name minus the tagged version and reference for our real values', () => {
     for (const image of updaterImages()) {
       expect(repositoryName(image)).toMatch(
-        /^ghcr.io\/dependabot\/dependabot-updater-[-\w]+$/
+        /^reg-ghcrio.artifactory-de.asml.com\/dependabot\/dependabot-updater-[-\w]+$/
       )
     }
 
-    expect(repositoryName(PROXY_IMAGE_NAME)).toMatch('ghcr.io/dependabot/proxy')
+    expect(repositoryName(PROXY_IMAGE_NAME)).toMatch('reg-ghcrio.artifactory-de.asml.com/dependabot/proxy')
   })
 
   test('repositoryName handles named tags', () => {
@@ -52,10 +52,10 @@ describe('Docker tags', () => {
     ).toMatch('docker.pkg.github.com/dependabot/dependabot-updater')
   })
 
-  test('repositoryName handles ghcr.io images', () => {
+  test('repositoryName handles reg-ghcrio.artifactory-de.asml.com images', () => {
     expect(
-      repositoryName('ghcr.io/dependabot/dependabot-core:0.175.0')
-    ).toMatch('ghcr.io/dependabot/dependabot-core')
+      repositoryName('reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-core:0.175.0')
+    ).toMatch('reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-core')
   })
 
   test('repositoryName handles other images', () => {
@@ -104,28 +104,28 @@ describe('Docker tags', () => {
   test('digestName returns the image name and digest minus the tagged version or reference', () => {
     expect(
       digestName(
-        'ghcr.io/dependabot/proxy:v2.0.20260129233510@sha256:aee1af4a514c0c5e573f3b33a51f9f2b9c58234cb011ea4d44b9e05aec92436c'
+        'reg-ghcrio.artifactory-de.asml.com/dependabot/proxy:v2.0.20260129233510@sha256:aee1af4a514c0c5e573f3b33a51f9f2b9c58234cb011ea4d44b9e05aec92436c'
       )
     ).toMatch(
-      'ghcr.io/dependabot/proxy@sha256:aee1af4a514c0c5e573f3b33a51f9f2b9c58234cb011ea4d44b9e05aec92436c'
+      'reg-ghcrio.artifactory-de.asml.com/dependabot/proxy@sha256:aee1af4a514c0c5e573f3b33a51f9f2b9c58234cb011ea4d44b9e05aec92436c'
     )
 
     expect(
       digestName(
-        'ghcr.io/dependabot/proxy@sha256:aee1af4a514c0c5e573f3b33a51f9f2b9c58234cb011ea4d44b9e05aec92436c'
+        'reg-ghcrio.artifactory-de.asml.com/dependabot/proxy@sha256:aee1af4a514c0c5e573f3b33a51f9f2b9c58234cb011ea4d44b9e05aec92436c'
       )
     ).toMatch(
-      'ghcr.io/dependabot/proxy@sha256:aee1af4a514c0c5e573f3b33a51f9f2b9c58234cb011ea4d44b9e05aec92436c'
+      'reg-ghcrio.artifactory-de.asml.com/dependabot/proxy@sha256:aee1af4a514c0c5e573f3b33a51f9f2b9c58234cb011ea4d44b9e05aec92436c'
     )
   })
 
   test('hasDigest identifies when a digest is present', () => {
     expect(
       hasDigest(
-        'ghcr.io/dependabot/proxy:v2.0.20260129233510@sha256:aee1af4a514c0c5e573f3b33a51f9f2b9c58234cb011ea4d44b9e05aec92436c'
+        'reg-ghcrio.artifactory-de.asml.com/dependabot/proxy:v2.0.20260129233510@sha256:aee1af4a514c0c5e573f3b33a51f9f2b9c58234cb011ea4d44b9e05aec92436c'
       )
     ).toEqual(true)
 
-    expect(hasDigest('ghcr.io/dependabot/proxy:v1')).toEqual(false)
+    expect(hasDigest('reg-ghcrio.artifactory-de.asml.com/dependabot/proxy:v1')).toEqual(false)
   })
 })

@@ -932,7 +932,7 @@ describe('getPackagesCredential', () => {
         const cred = getPackagesCredential(details, 'test-actor')
         expect(cred).toEqual({
           type: 'docker_registry',
-          registry: 'ghcr.io',
+          registry: 'reg-ghcrio.artifactory-de.asml.com',
           username: 'test-actor',
           password: 'test-token'
         })
@@ -941,7 +941,7 @@ describe('getPackagesCredential', () => {
       it('does not create a duplicate credential', () => {
         const existingCred: Credential = {
           type: 'docker_registry',
-          registry: 'ghcr.io',
+          registry: 'reg-ghcrio.artifactory-de.asml.com',
           username: 'some-other-actor',
           password: 'some-other-token'
         }

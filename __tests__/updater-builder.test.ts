@@ -66,7 +66,7 @@ describe('UpdaterBuilder', () => {
 
   it('should add DEPENDABOT_UPDATER_SHA to environment when SHA is present', async () => {
     const testSha = '04aab0a156d33033b6082c7deb5feb6a212e4174'
-    const imageWithSha = `ghcr.io/dependabot/dependabot-updater-gomod:${testSha}`
+    const imageWithSha = `reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-gomod:${testSha}`
 
     mockExtractUpdaterSha.mockReturnValue(testSha)
 
@@ -88,7 +88,7 @@ describe('UpdaterBuilder', () => {
   })
 
   it('should not add DEPENDABOT_UPDATER_SHA to environment when SHA is not present', async () => {
-    const imageWithoutSha = 'ghcr.io/dependabot/dependabot-updater-gomod'
+    const imageWithoutSha = 'reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-gomod'
 
     mockExtractUpdaterSha.mockReturnValue(null)
 

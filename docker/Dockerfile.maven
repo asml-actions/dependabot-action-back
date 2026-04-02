@@ -1,1 +1,1 @@
-FROM ghcr.io/dependabot/dependabot-updater-maven:v2.0.20260318122827@sha256:160246799d53999f88d5163d4b4d5636ee713e6e550a1c66f3486b2d4a9f719a
+FROM reg-ghcrio.artifactory-de.asml.com/dependabot/dependabot-updater-maven:v2.0.20260318122827@sha256:160246799d53999f88d5163d4b4d5636ee713e6e550a1c66f3486b2d4a9f719a

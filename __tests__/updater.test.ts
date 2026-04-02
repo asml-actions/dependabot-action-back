@@ -220,7 +220,7 @@ describe('Updater', () => {
       [
         {
           type: 'docker_registry',
-          url: 'https://ghcr.io/some/path',
+          url: 'https://reg-ghcrio.artifactory-de.asml.com/some/path',
           username: 'user',
           token: 'token'
         }
@@ -231,8 +231,8 @@ describe('Updater', () => {
       expect(jobDetails['credentials-metadata']).toEqual([
         {
           type: 'docker_registry',
-          registry: 'ghcr.io',
-          url: 'https://ghcr.io/some/path'
+          registry: 'reg-ghcrio.artifactory-de.asml.com',
+          url: 'https://reg-ghcrio.artifactory-de.asml.com/some/path'
         }
       ])
     })
