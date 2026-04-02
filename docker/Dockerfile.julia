@@ -1,1 +1,1 @@
-FROM ghcr.io/dependabot/dependabot-updater-julia:v2.0.20260330140734@sha256:214697c7b369f837873f9700aab981036765eab8d5d0b3f3a334b503e97cda60
+FROM ghcr.io/dependabot/dependabot-updater-julia:v2.0.20260402024604@sha256:d90a8d4dc8d898d75368c2d23600bae2aafa7e9d2b024f7d7e34e4941bdd0e56

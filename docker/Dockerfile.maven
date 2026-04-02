@@ -1,1 +1,1 @@
-FROM ghcr.io/dependabot/dependabot-updater-maven:v2.0.20260330140734@sha256:d650df569b14f94f5c1ac639050afda7b13a5114f5928c6a9d214666e4729281
+FROM ghcr.io/dependabot/dependabot-updater-maven:v2.0.20260402024604@sha256:6e3289a51b198ecfc6f607065c530dd6e51bb9d0fb28b9e6164a3012c76e5b85
